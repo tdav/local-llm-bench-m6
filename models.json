@@ -1,5 +1,5 @@
 {
-  "_comment": "Tuned per-model settings (sources in TEST_PLAN.md). 'sampling' = thinking mode, written to LM Studio presets. 'bench_sampling' + 'extra_body' = fast non-thinking mode used by run_all.py (2-hour budget). All models at 64K.",
+  "_comment": "Tuned per-model settings (sources in TEST_PLAN.md). 'sampling' = thinking mode, written to LM Studio presets. 'bench_sampling' + 'extra_body' = fast non-thinking mode used by run_all.py (2-hour budget). All models at 64K. 'chart' = label on docs/quality_vs_speed.png (models without it, e.g. untuned Inkling, are left off the chart).",
   "models": [
     {
       "name": "lfm-3-coder-1.7b",
@@ -32,6 +32,11 @@
         "top_p": 1.0,
         "min_p": 0.0,
         "repeat_penalty": 1.1
+      },
+      "chart": {
+        "name": "LFM-3 Coder 1.7B",
+        "runtime": "LM Studio · llama.cpp",
+        "group": "llama"
       }
     },
     {
@@ -63,6 +68,11 @@
         "top_p": 0.8,
         "top_k": 20,
         "min_p": 0.0
+      },
+      "chart": {
+        "name": "Qwen3.8 27B Pi",
+        "runtime": "LM Studio · llama.cpp",
+        "group": "llama"
       }
     },
     {
@@ -94,6 +104,11 @@
         "top_p": 0.8,
         "top_k": 20,
         "min_p": 0.0
+      },
+      "chart": {
+        "name": "ThinkingCap Qwen3.8 27B + MTP",
+        "runtime": "LM Studio · llama.cpp",
+        "group": "llama"
       }
     },
     {
@@ -126,6 +141,11 @@
         "top_p": 0.8,
         "top_k": 20,
         "min_p": 0.0
+      },
+      "chart": {
+        "name": "Qwen3.8 27B MLX 4-bit",
+        "runtime": "LM Studio · MLX",
+        "group": "mlx"
       }
     },
     {
@@ -232,6 +252,12 @@
           "task_a": 0,
           "task_b": 8192
         }
+      },
+      "chart": {
+        "name": "Inkling 2 Mini, tuned",
+        "name_ru": "Inkling 2 Mini, подобранная",
+        "runtime": "LM Studio · llama.cpp",
+        "group": "llama"
       }
     },
     {
@@ -270,7 +296,13 @@
           "task_b": 8192
         }
       },
-      "needle_tokens": 10000
+      "needle_tokens": 10000,
+      "chart": {
+        "name": "Inkling 2 Mini, tuned",
+        "name_ru": "Inkling 2 Mini, подобранная",
+        "runtime": "LM Studio · MLX",
+        "group": "mlx"
+      }
     },
     {
       "name": "qwen3.6-35b-a3b-splash",
@@ -328,6 +360,11 @@
         "top_p": 0.8,
         "top_k": 20,
         "min_p": 0.0
+      },
+      "chart": {
+        "name": "ThinkingCap Qwen3.8 27B",
+        "runtime": "Splash · GPU + ANE, DFlash2",
+        "group": "splash"
       }
     },
     {
@@ -356,6 +393,12 @@
         "top_p": 0.8,
         "top_k": 20,
         "min_p": 0.0
+      },
+      "chart": {
+        "name": "Qwen3.8 27B",
+        "runtime": "ANEMLL Forge · Neural Engine only",
+        "runtime_ru": "ANEMLL Forge · только нейроускоритель",
+        "group": "forge"
       }
     }
   ]

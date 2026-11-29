@@ -48,7 +48,7 @@ Splash (GPU и нейроускоритель) и ANEMLL Forge (только н�
 | `run_all.py` | Стенд: загружает модели по очереди, выполняет шаги, пишет мощность и память, проверяет ответы |
 | `tuned_inkling.sh` | Полный тест Inkling 2 Mini с подобранными параметрами |
 | `rerun.sh` | Повторный тест с увеличенными лимитами для выбранных моделей |
-| `report.py` | Собирает `RESULTS.md` (английский, по умолчанию) или `RESULTS.ru.md` (`--lang ru`, `--all` — оба) |
+| `report.py` | Собирает `RESULTS.md` (английский, по умолчанию) или `RESULTS.ru.md` (`--lang ru`, `--all` — оба), рейтинг в обоих README и график `docs/quality_vs_speed[.ru].png` (нужен Google Chrome; `--no-chart` — без графика) |
 | `configure_presets.py` | Записывает пресеты LM Studio и назначает их моделям по умолчанию |
 | `models.json` | Модели, рантаймы, контекст, сэмплинг и параметры загрузки |
 | `tasks/` | Условия задач, эталонные решения и скрытые тесты |
@@ -64,5 +64,5 @@ Splash (GPU и нейроускоритель) и ANEMLL Forge (только н�
 ```bash
 caffeinate -is python3 run_all.py          # все модели, около 2 часов
 python3 run_all.py qwen3.8-27b-pi          # одна модель
-python3 report.py --all                    # пересобрать таблицы
+python3 report.py --all                    # пересобрать таблицы и график
 ```

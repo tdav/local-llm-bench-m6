@@ -155,7 +155,7 @@ cd ~/Documents/AI/bench
 caffeinate -is python3 run_all.py                    # все модели, до 2 часов
 python3 run_all.py qwen3.8-27b-pi                    # одна модель
 python3 run_all.py --quick lfm-3-coder-1.7b          # быстрая проверка стенда
-python3 report.py --all                              # таблицы: RESULTS.md и RESULTS.ru.md
+python3 report.py --all                              # таблицы, рейтинг в README и график docs/quality_vs_speed*.png
 ```
 
 Ход теста: `tail -f ~/Documents/AI/bench/run_all.log`.

@@ -48,7 +48,7 @@ All loaded models found all 3 facts in the 32K long-context test.
 | `run_all.py` | Orchestrator: loads each model, runs the steps, records power and memory, scores the answers |
 | `tuned_inkling.sh` | Full bench of the tuned Inkling 2 Mini modes |
 | `rerun.sh` | Re-run with raised time limits for selected models |
-| `report.py` | Builds `RESULTS.md` (English, default) or `RESULTS.ru.md` (`--lang ru`, or `--all` for both) |
+| `report.py` | Builds `RESULTS.md` (English, default) or `RESULTS.ru.md` (`--lang ru`, or `--all` for both), the ranking in both READMEs and the chart `docs/quality_vs_speed[.ru].png` (needs Google Chrome; `--no-chart` to skip) |
 | `configure_presets.py` | Writes tuned LM Studio presets and binds them as per-model defaults |
 | `models.json` | Models, runtimes, contexts, sampling and load settings |
 | `tasks/` | Task specs, reference solutions and hidden tests |
@@ -64,5 +64,5 @@ Splash and Forge models are started by their own `start-*.sh` scripts (paths in 
 ```bash
 caffeinate -is python3 run_all.py          # all models, about 2 hours
 python3 run_all.py qwen3.8-27b-pi          # one model
-python3 report.py --all                    # rebuild the tables
+python3 report.py --all                    # rebuild the tables and the chart
 ```
