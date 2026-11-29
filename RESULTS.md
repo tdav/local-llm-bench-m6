@@ -2,6 +2,24 @@
 
 MacBook Pro M6, 32 GB. Method: [TEST_PLAN.md](TEST_PLAN.md). Raw data: `results/`, model answers: `outputs/`. Русская версия: [RESULTS.ru.md](RESULTS.ru.md).
 
+## Overall ranking
+
+Each model's best-informed result: steps repeated in the re-run (more time) replace the first run. Quality score = 30% task A + 50% task B + 20% long context. Sorted by score, then by decode speed.
+
+| # | Model | Decode, tok/s | Prefill ~10K, tok/s | Long context | Task A (44 tests) | Task B (52 tests) | Score | Data |
+|---|---|---|---|---|---|---|---|---|
+| 1 | ThinkingCap Qwen3.8 27B (Q4_K_M + MTP, LM Studio llama.cpp) | 18.8 | 207 | 3/3 (32K) | 44/44, 1.1 min | 48/52, 2.5 min | **96** | first run |
+| 2 | Qwen3.8 27B Pi (Q4_K_M, LM Studio llama.cpp) | 8.4 | 214 | 3/3 (32K) | 41/44, 1.7 min | 48/52, 8.1 min | **94** | re-run: B |
+| 3 | Inkling 2 Mini, tuned (4-bit, LM Studio MLX 1.15.2) | 28.6 | 514 | 3/3 (10K) | 42/44, 0.5 min | 19/52, 8.1 min | **67** | first run |
+| 4 | Qwen3.8 27B (ANEMLL Forge, Neural Engine only, script) | 47.1 | 290 | 3/3 (32K) | 42/44, 0.3 min | 14/52, 2.4 min | **62** | re-run: B |
+| 5 | Inkling 2 Mini, tuned (UD-Q4_K_XL, LM Studio llama.cpp) | 25.0 | 211 | 3/3 (32K) | 43/44, 0.7 min | 11/52, 9.6 min | **60** | first run |
+| 6 | ThinkingCap Qwen3.8 27B (Splash GPU+ANE + DFlash2, script) | 48.5 | 609 | 3/3 (32K) | 42/44, 0.3 min | 3/52, 1.5 min | **52** | first run |
+| 7 | Inkling 2 Mini (UD-Q4_K_XL, LM Studio llama.cpp) | 24.5 | 209 | 3/3 (32K) | 42/44, 6.3 min | 0 (no code in answer), 23.3 min | **49** | re-run: speed, long context, A, B |
+| 8 | LFM-3 Coder Claude Distill 1.7B (Q8_0, LM Studio llama.cpp) | 65.4 | 3553 | 3/3 (32K) | 27/44, 0.5 min | 4/52, 0.8 min | **42** | first run |
+| 9 | Qwen3.8 27B MLX 4-bit (LM Studio MLX) | 9.1 | 295 | 3/3 (32K) | 0 (no code in answer), 15.0 min | 0 (no code in answer), 30.4 min | **20** | re-run: speed, long context, A, B |
+| 10 | Inkling 2 Mini (safetensors, LM Studio MLX) | — | — | — | engine crashed | | — | re-run: speed |
+| 11 | Qwen3.6 35B-A3B (Splash/yuzu engine in LM Studio) | — | — | — | did not load | | — | first run |
+
 ## Speed
 
 | Model | Context | Load | Prefill ~10K, tok/s | Prefill long, tok/s (tokens) | Decode, tok/s | GPU, W | ANE, W | Chip, W | Memory, GB |

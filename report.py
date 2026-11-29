@@ -34,6 +34,11 @@ T = {
                        "Forge and Qwen3.8 Pi repeated task B only.",
         "rerun_hdr": "| Model | Context | Prefill, tok/s | Decode, tok/s | Long context | Task A: tests | Task A: time, tokens | Task B: tests | Task B: time, tokens |",
         "noload2": "did not load: ",
+        "rank": "## Overall ranking",
+        "rank_intro": "Each model's best-informed result: steps repeated in the re-run (more time) replace the first run. "
+                      "Quality score = 30% task A + 50% task B + 20% long context. Sorted by score, then by decode speed.",
+        "rank_hdr": "| # | Model | Decode, tok/s | Prefill ~10K, tok/s | Long context | Task A (44 tests) | Task B (52 tests) | Score | Data |",
+        "src_first": "first run", "src_rerun": "re-run: ", "crashed_row": "engine crashed", "noload_row": "did not load",
     },
     "ru": {
         "file": "RESULTS.ru.md", "keep": "## Выводы",
@@ -56,6 +61,12 @@ T = {
                        "Forge и Qwen3.8 Pi повторяли только задачу B.",
         "rerun_hdr": "| Модель | Контекст | Префилл, ток/с | Генерация, ток/с | Длинный контекст | Задача A: тесты | Задача A: время, токенов | Задача B: тесты | Задача B: время, токенов |",
         "noload2": "не загрузилась: ",
+        "rank": "## Общий рейтинг",
+        "rank_intro": "Для каждой модели взят самый полный результат: шаги, повторённые в повторном тесте (с увеличенным временем), "
+                      "заменяют первый прогон. Итог качества = 30% задача A + 50% задача B + 20% длинный контекст. "
+                      "Сортировка по итогу, затем по скорости генерации.",
+        "rank_hdr": "| # | Модель | Генерация, ток/с | Префилл ~10K, ток/с | Длинный контекст | Задача A (44 теста) | Задача B (52 теста) | Итог | Данные |",
+        "src_first": "первый прогон", "src_rerun": "повтор: ", "crashed_row": "движок упал", "noload_row": "не загрузилась",
     },
 }
 
@@ -68,6 +79,79 @@ def f(v, nd=0, suffix=""):
 
 def crashed(step):
     return bool(step and step.get("error") and not step.get("completion_tokens"))
+
+
+STEP_SHORT = {"en": {"speed": "speed", "needle": "long context", "task_a": "A", "task_b": "B"},
+              "ru": {"speed": "скорость", "needle": "длинный контекст", "task_a": "A", "task_b": "B"}}
+
+
+def ranking(lang):
+    """Overall ranking: first run merged with the re-run (re-run steps win unless the engine crashed)."""
+    L = T[lang]
+    order = [m["name"] for m in json.loads((HERE / "models.json").read_text())["models"]]
+    rows = []
+    for n in order:
+        p1, p2 = HERE / "results" / f"{n}.json", HERE / "results" / f"{n}.rerun.json"
+        if not p1.exists() and not p2.exists():
+            continue
+        r1 = json.loads(p1.read_text()) if p1.exists() else {}
+        r2 = json.loads(p2.read_text()) if p2.exists() else {}
+        steps, src = dict(r1.get("steps") or {}), []
+        for k, st in (r2.get("steps") or {}).items():
+            if not crashed(st):
+                steps[k], _ = st, src.append(STEP_SHORT[lang][k])
+        title = r1.get("title") or r2.get("title")
+
+        def tst(st, total):
+            if not st or crashed(st):
+                return None, "—"
+            t_ = st.get("tests") or {}
+            if not t_.get("total"):
+                why = (t_.get("failures") or ["?"])[0]
+                why = L["why"].get(why, L["why"]["module"] if why.startswith("module failed") else why[:30])
+                return 0.0, f"0 ({why})"
+            return t_["passed"] / t_["total"], f"{t_['passed']}/{t_['total']}"
+
+        a, b, nd, sp = steps.get("task_a"), steps.get("task_b"), steps.get("needle"), steps.get("speed") or {}
+        sa, ta = tst(a, 44)
+        sb, tb = tst(b, 52)
+        needle = nd.get("needle_found") if nd and not crashed(nd) else None
+        loaded = bool(steps) and any(x is not None for x in (sa, sb, needle))
+        score = round(100 * (0.3 * (sa or 0) + 0.5 * (sb or 0) + 0.2 * ((needle or 0) / 3))) if loaded else None
+        dec = [x.get("decode_tps") for x in (a, b) if x and x.get("decode_tps")]
+        dec = sum(dec) / len(dec) if dec else sp.get("decode_tps")
+        tmin = lambda st: f", {st['total_s'] / 60:.1f}{L['min']}" if st and st.get("total_s") and not crashed(st) else ""
+        ctx_tok = nd.get("prompt_tokens") if nd else None
+        nd_txt = "—" if needle is None else f"{needle}/3" + (f" ({round(ctx_tok / 1000)}K)" if ctx_tok else "")
+        data = L["src_first"] if not src else L["src_rerun"] + ", ".join(src)
+        if not loaded:
+            why = L["crashed_row"] if any(crashed(s) for s in (r2.get("steps") or {}).values()) else L["noload_row"]
+            rows.append((-1, 0, f"| {title} | — | — | — | {why} | | — | {data} |"))
+            continue
+        rows.append((score, dec or 0,
+                     f"| {title} | {f(dec, 1)} | {f(sp.get('prefill_tps'))} | {nd_txt} | {ta}{tmin(a)} | {tb}{tmin(b)} | "
+                     f"**{score}** | {data} |"))
+    rows.sort(key=lambda x: (-x[0], -x[1]))
+    out = [L["rank_hdr"], "|---|---|---|---|---|---|---|---|---|"]
+    for i, (_, _, line) in enumerate(rows, 1):
+        out.append(f"| {i} " + line)
+    return out
+
+
+README = {"en": "README.md", "ru": "README.ru.md"}
+MARK_A, MARK_B = "<!-- ranking:start -->", "<!-- ranking:end -->"
+
+
+def update_readme(lang):
+    p = HERE / README[lang]
+    if not p.exists():
+        return
+    text = p.read_text()
+    if MARK_A not in text or MARK_B not in text:
+        return
+    head, rest = text.split(MARK_A, 1)
+    _, tail = rest.split(MARK_B, 1)
+    p.write_text(head + MARK_A + "\n" + "\n".join(ranking(lang)) + "\n" + MARK_B + tail)
 
 
 def build(lang):
@@ -98,7 +182,7 @@ def build(lang):
     order = [m["name"] for m in json.loads((HERE / "models.json").read_text())["models"]]
     rows = [json.loads((HERE / "results" / f"{n}.json").read_text())
             for n in order if (HERE / "results" / f"{n}.json").exists()]
-    out = [L["title"], "", L["intro"], ""]
+    out = [L["title"], "", L["intro"], "", L["rank"], "", L["rank_intro"], ""] + ranking(lang) + [""]
 
     out += [L["speed"], "", L["speed_hdr"], "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
@@ -169,6 +253,7 @@ def main():
     langs = ["en", "ru"] if "--all" in sys.argv else (["ru"] if "ru" in sys.argv else ["en"])
     for lang in langs:
         print(build(lang))
+        update_readme(lang)
 
 
 if __name__ == "__main__":
