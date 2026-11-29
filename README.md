@@ -12,6 +12,7 @@ the same prompts and the same hidden tests, and is scored on both quality and sp
 |---|---|---|
 | Results and conclusions | [RESULTS.md](RESULTS.md) | [RESULTS.ru.md](RESULTS.ru.md) |
 | Test plan, method and tuned parameters | [TEST_PLAN.md](TEST_PLAN.md) | [TEST_PLAN.ru.md](TEST_PLAN.ru.md) |
+| Models: download links and short cards | [MODELS.md](MODELS.md) | [MODELS.ru.md](MODELS.ru.md) |
 
 ## Headline results
 

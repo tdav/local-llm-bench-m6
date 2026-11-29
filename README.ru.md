@@ -12,6 +12,7 @@ Splash (GPU и нейроускоритель) и ANEMLL Forge (только н�
 |---|---|---|
 | Результаты и выводы | [RESULTS.ru.md](RESULTS.ru.md) | [RESULTS.md](RESULTS.md) |
 | План тестирования, методика и подобранные параметры | [TEST_PLAN.ru.md](TEST_PLAN.ru.md) | [TEST_PLAN.md](TEST_PLAN.md) |
+| Модели: откуда скачаны и краткие карточки | [MODELS.ru.md](MODELS.ru.md) | [MODELS.md](MODELS.md) |
 
 ## Главные результаты
 
