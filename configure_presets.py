@@ -57,7 +57,7 @@ def main():
     spec = json.loads((HERE / "models.json").read_text())["models"]
     override = json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else {}
     for m in spec:
-        if m["runtime"] != "lmstudio":
+        if m["runtime"] != "lmstudio" or not m.get("preset"):  # bench-only variants have no preset
             continue
         ctx = override.get(m["name"], m["ctx"][0])
         op, load = fields(m, ctx)

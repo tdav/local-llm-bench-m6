@@ -133,6 +133,21 @@ Qwen3.8 MLX, Inkling GGUF and MLX, plus task B for Forge and Qwen3.8 Pi, were ru
 cd ~/Documents/AI/bench && caffeinate -is ./rerun.sh
 ```
 
+## Inkling 2 Mini, tuned
+
+Inkling ignores `reasoning_effort` as a switch, so two bench-only variants render its prompt themselves
+(`inkling-2-mini-gguf-tuned`, `inkling-2-mini-mlx-tuned` in `models.json`, script `tuned_inkling.sh`):
+
+- Speed, long context and task A: the model's turn is opened as an answer, so it answers without reasoning.
+- Task B: up to 8,192 tokens of reasoning (effort low), then the answer is forced.
+- Sampling: temperature 1.0, top_p 1.0, top_k 0 (chosen over 0.6 / 0.95 / 20 on task A).
+- Limits: task A 10 min / 8,192 tokens, task B 30 min / 24,576 tokens.
+- MLX: engine MLX 1.15.2, context 32K, long-context test at 10K tokens (longer prompts run out of GPU memory).
+
+```bash
+cd ~/Documents/AI/bench && ./tuned_inkling.sh
+```
+
 ## How to run again
 
 ```bash

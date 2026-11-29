@@ -12,6 +12,8 @@ MacBook Pro M6, 32 GB. Method: [TEST_PLAN.md](TEST_PLAN.md). Raw data: `results/
 | Qwen3.8 27B MLX 4-bit (LM Studio MLX) | 64K | 66 s | 301 | 271 (32125) | 4.7 | 7.2 | 0.0 (peak) | 19.6 | 23.7 |
 | Inkling 2 Mini (UD-Q4_K_XL, LM Studio llama.cpp) | 64K | 8 s | 204 | 149 (31975) | 23.4 | 10.5 | 0.7 (peak) | 23.5 | 30.7 |
 | Inkling 2 Mini (safetensors, LM Studio MLX) | — | did not load | | | | | | | |
+| Inkling 2 Mini, tuned (UD-Q4_K_XL, LM Studio llama.cpp) | 64K | 6 s | 211 | 152 (31977) | 25.0 | 10.7 | 0.5 (peak) | 22.5 | 30.7 |
+| Inkling 2 Mini, tuned (4-bit, LM Studio MLX 1.15.2) | 32K | 7 s | 514 | 347 (10139) | 28.6 | 9.2 | 0.0 (peak) | 22.9 | 29.4 |
 | Qwen3.6 35B-A3B (Splash/yuzu engine in LM Studio) | — | did not load | | | | | | | |
 | ThinkingCap Qwen3.8 27B (Splash GPU+ANE + DFlash2, script) | 64K | 18 s | 609 | 529 (32202) | 48.5 | 17.3 | 9.0 (peak) | 27.2 | 26.2 |
 | Qwen3.8 27B (ANEMLL Forge, Neural Engine only, script) | 63K | 8 s | 290 | 257 (32202) | 51.4 | — | 12.9 (peak) | 15.8 | 20.2 |
@@ -25,6 +27,8 @@ MacBook Pro M6, 32 GB. Method: [TEST_PLAN.md](TEST_PLAN.md). Raw data: `results/
 | ThinkingCap Qwen3.8 27B (Q4_K_M + MTP, LM Studio llama.cpp) | 3/3 | 44/44 | 1.1 min, 1116 | 48/52 | 2.5 min, 2699 | 96 / 100 |
 | Qwen3.8 27B MLX 4-bit (LM Studio MLX) | 3/3 | 0 (no code in answer) | 5.0 min, 1410 (hit limit) | 0 (no code in answer) | 9.0 min, 2529 (hit limit) | 20 / 100 |
 | Inkling 2 Mini (UD-Q4_K_XL, LM Studio llama.cpp) | 3/3 | 0 (no code in answer) | 4.4 min, 6144 (hit limit) | 0 (no code in answer) | 8.9 min, 12288 (hit limit) | 20 / 100 |
+| Inkling 2 Mini, tuned (UD-Q4_K_XL, LM Studio llama.cpp) | 3/3 | 43/44 | 0.7 min, 1076 | 11/52 | 9.6 min, 13483 | 60 / 100 |
+| Inkling 2 Mini, tuned (4-bit, LM Studio MLX 1.15.2) | 3/3 | 42/44 | 0.5 min, 878 | 19/52 | 8.1 min, 13577 | 67 / 100 |
 | ThinkingCap Qwen3.8 27B (Splash GPU+ANE + DFlash2, script) | 3/3 | 42/44 | 0.3 min, 820 | 3/52 | 1.5 min, 4361 | 52 / 100 |
 | Qwen3.8 27B (ANEMLL Forge, Neural Engine only, script) | 3/3 | 42/44 | 0.3 min, 737 | 0 (code hung in tests) | 1.1 min, 3106 | 49 / 100 |
 
@@ -113,6 +117,52 @@ within 9 minutes. Without the MTP draft it is 2.2× slower than ThinkingCap.
 After the test the LM Studio MLX engine was switched back to oMLX 0.6.0. For Qwen3.8 MLX and Inkling MLX the
 MLX 1.15.2 engine is faster: select it in LM Studio → Runtime.
 
+### Inkling 2 Mini, tuned (29.11.2026, 12:45–13:10)
+
+Inkling 2 Mini treats `reasoning_effort` only as a hint: with any value, `none` included, it keeps reasoning.
+Its chat template has no generation prompt, the model opens its own turn. So the bench renders the prompt
+itself and opens the turn for the model (`inkling_raw` in `models.json`, `ink_chat()` in `run_all.py`):
+
+- **Answer right away** (`<|message_model|><|content_text|>`): no reasoning at all, like Qwen in this test.
+  Used for speed, long context and task A.
+- **Thinking budget** for task B: the model thinks up to 8,192 tokens, then the thinking block is closed and
+  the answer is forced. Without reasoning, Inkling gives up on task B and writes stubs (`raise NotImplementedError`).
+
+Parameter search (GGUF):
+
+| Setting | Task A | Task B |
+|---|---|---|
+| Answer right away, temperature 1.0 (official) | 44/44, 43/44 | stubs, 0/52 |
+| Answer right away, temperature 0.6, top_p 0.95, top_k 20 | 34/44, 42/44 | stubs, 0/52 |
+| Thinking 4K, effort low / high | 42/44 / 40/44, 2–4× slower | — |
+| Thinking 8K, effort low | — | 37/52 and 11/52 (two runs) |
+| Thinking 16K, effort low | — | 25/52 |
+
+Chosen: temperature 1.0, top_p 1.0, top_k 0; answer right away for short tasks, an 8K thinking budget for task B.
+
+**Inkling MLX** works only on the MLX 1.15.2 engine (oMLX crashes) and only with prompts up to about 11K tokens:
+at 15K and more the GPU runs out of memory. The model goes through the engine's vision path, where the context
+cache cannot be quantized. It ran with a 32K context and a 10K long-context test.
+
+**Inkling versus Qwen3.8 27B:**
+
+| | ThinkingCap 27B, LM Studio | Qwen3.8 27B Pi, LM Studio | Inkling GGUF, tuned | Inkling MLX, tuned |
+|---|---|---|---|---|
+| Decode, tok/s | 18.8 | 8.4 | 25.0 | 28.6 |
+| Prefill ~10K, tok/s | 207 | 214 | 211 | 514 |
+| Long context | 32K, 3/3 | 32K, 3/3 | 32K, 3/3 | 10K only, 3/3 |
+| Task A | 44/44, 1.1 min | 41/44, 1.7 min | 43/44, 0.7 min | 42/44, 0.5 min |
+| Task B | 48/52, 2.5 min, 2.7K tokens | 48/52, 8.1 min | 11–37/52, about 10 min, 13.5K tokens | 14–19/52, 8 min, 13.6K tokens |
+| Memory peak, GB | 29.1 | 28.8 | 30.7 | 29.4 |
+
+- **Short tasks:** Inkling is as accurate as Qwen (42–44 of 44) and faster: 25–29 tok/s versus 19, and the
+  MLX build reads prompts 2.5× faster. For quick edits, questions and short functions it is a good choice.
+- **Long, complex code:** Qwen is clearly better. ThinkingCap solves 92% of task B without reasoning in
+  2.5 minutes; Inkling needs reasoning, spends 5× more tokens and still passes only 20–70% of the tests,
+  with a large spread between runs. Its typical failure is calling helper methods it never wrote.
+- **In everyday clients** (Pi, OpenCode, LM Studio chat) the "answer right away" trick is not available: they use
+  the chat API, where Inkling always reasons. There, set Reasoning Effort to Low in LM Studio and expect long answers.
+
 ### What to choose
 
 | Use case | Model |
@@ -121,4 +171,5 @@ MLX 1.15.2 engine is faster: select it in LM Studio → Runtime.
 | Fast, long files | ThinkingCap on Splash, `start-splash.sh` |
 | ThinkingCap-level quality, slower | Qwen3.8 27B Pi in LM Studio |
 | Quiet and cool, GPU free | Qwen3.8 on Forge, `start-forge.sh` |
+| Short tasks, fastest answers | Inkling 2 Mini GGUF (answer right away) |
 | Instant small tasks | LFM-3 Coder 1.7B |

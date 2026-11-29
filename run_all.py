@@ -192,6 +192,121 @@ def chat(base, model, messages, max_tokens, sampling, extra, limit):
     }
 
 
+# ---------------------------------------------------------------- Inkling raw-template modes
+# Inkling 2 treats reasoning_effort only as a hint ("Thinking effort level: N") and keeps reasoning.
+# Its template has no generation prompt: the model opens its own turn. So we render the prompt ourselves and
+# open the turn for it: "<|message_model|><|content_text|>" = answer right away (no reasoning), or
+# "<|content_thinking|>" + a token budget, after which the thinking block is closed and the answer is forced.
+INK_EFFORT = {"none": 0, "minimal": 0.1, "low": 0.2, "medium": 0.7, "high": 0.9, "xhigh": 0.99}
+INK_TEXT = "<|message_model|><|content_text|>"
+INK_SPECIAL = re.compile(r"<\|[a-z_0-9]+\|>")  # MLX returns special tokens as text
+INK_THINK = "<|message_model|><|content_thinking|>"
+INK_CLOSE = ("\n\nMy thinking budget is used up. I will now write the final, complete answer."
+             "<|end_message|>")
+
+ANSWER_STOP = ("<|content_model_end_sampling|>", "<|end_message|>")
+
+
+def ink_prompt(messages, effort):
+    num = INK_EFFORT.get(effort, effort)
+    out = [f"<|message_system|><|content_text|>Thinking effort level: {num}<|end_message|>"]
+    role = {"user": "<|message_user|>", "system": "<|message_system|>", "assistant": "<|message_model|>"}
+    for msg in messages:
+        out.append(f"{role[msg['role']]}<|content_text|>{msg['content']}<|end_message|>")
+    return "".join(out)
+
+
+def complete(base, model, prompt, max_tokens, sampling, limit, stop=("<|content_model_end_sampling|>",)):
+    """Streaming /v1/completions with the same metrics as chat()."""
+    body = {"model": model, "prompt": prompt, "max_tokens": max_tokens, "stream": True,
+            "stream_options": {"include_usage": True}, "stop": list(stop)}
+    for k in ("temperature", "top_p", "top_k", "min_p", "repeat_penalty", "presence_penalty"):
+        if k in sampling:
+            body[k] = sampling[k]
+    req = urllib.request.Request(base + "/completions", json.dumps(body).encode(),
+                                 {"Content-Type": "application/json", "Authorization": "Bearer local"})
+    t0, first, text, usage, finish, err, chunks = time.time(), None, [], None, None, None, 0
+    try:
+        with urllib.request.urlopen(req, timeout=900) as r:
+            for raw in r:
+                line = raw.decode("utf-8", "replace").strip()
+                if not line.startswith("data:"):
+                    continue
+                data = line[5:].strip()
+                if data == "[DONE]":
+                    break
+                try:
+                    d = json.loads(data)
+                except json.JSONDecodeError:
+                    continue
+                if d.get("error"):
+                    err = str(d["error"])[:500]
+                    break
+                if d.get("usage"):
+                    usage = d["usage"]
+                for ch in d.get("choices") or []:
+                    piece = ch.get("text") or ""
+                    if piece:
+                        first = first or time.time()
+                        chunks += 1
+                        text.append(piece)
+                    if ch.get("finish_reason"):
+                        finish = ch["finish_reason"]
+                if time.time() - t0 > limit:
+                    err, finish = f"time limit {limit}s reached", finish or "timeout"
+                    break
+    except urllib.error.HTTPError as e:
+        err = f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:500]}"
+    except Exception as e:  # noqa: BLE001
+        err = f"{type(e).__name__}: {e}"[:500]
+    t_end = time.time()
+    ptok = usage.get("prompt_tokens") if usage else None
+    ctok = usage.get("completion_tokens") if usage else None
+    est = ctok is None
+    if est:
+        ctok = chunks
+    ttft = (first - t0) if first else None
+    gen = (t_end - first) if first else None
+    return {"ttft_s": round(ttft, 2) if ttft else None, "total_s": round(t_end - t0, 1), "prompt_tokens": ptok,
+            "completion_tokens": ctok, "tokens_estimated": est,
+            "prefill_tps": round(ptok / ttft, 1) if ptok and ttft else None,
+            "decode_tps": round((ctok - 1) / gen, 1) if ctok and gen and gen > 0.5 else None,
+            "finish_reason": finish, "error": err, "content": INK_SPECIAL.sub("", "".join(text)), "reasoning": "",
+            "_gen_s": gen}
+
+
+def ink_chat(base, model, messages, max_tokens, sampling, limit, mode):
+    """mode = {"effort": "none"|..., "think": 0 or token budget}."""
+    budget = int(mode.get("think") or 0)
+    head = ink_prompt(messages, mode.get("effort", "none"))
+    if budget <= 0:
+        r = complete(base, model, head + INK_TEXT, max_tokens, sampling, limit, ANSWER_STOP)
+        r.pop("_gen_s", None)
+        r["think_tokens"] = 0
+        return r
+    t0 = time.time()
+    a = complete(base, model, head + INK_THINK, min(budget, max_tokens), sampling, limit)
+    # The model may close its thinking itself; special tokens are not returned as text, so detect the end by
+    # finish_reason: "stop" = it finished thinking and answering (the answer is fused into the text).
+    if a["finish_reason"] == "stop" or a["error"]:
+        a.pop("_gen_s", None)
+        text = a["content"] or ""
+        cut = max(text.rfind("```python\n"), text.rfind("```py\n"))  # answer = the last code block
+        a["reasoning"], a["content"] = (text[:cut], text[cut:]) if cut > 0 else (text, text)
+        a["think_tokens"] = a["completion_tokens"]
+        return a
+    left_t = max(60, limit - (time.time() - t0))
+    b = complete(base, model, head + INK_THINK + a["content"] + INK_CLOSE + INK_TEXT,
+                 max(1024, max_tokens - (a["completion_tokens"] or 0)), sampling, left_t, ANSWER_STOP)
+    ctok = (a["completion_tokens"] or 0) + (b["completion_tokens"] or 0)
+    gen = (a["_gen_s"] or 0) + (b["_gen_s"] or 0)
+    return {"ttft_s": a["ttft_s"], "total_s": round(time.time() - t0, 1), "prompt_tokens": a["prompt_tokens"],
+            "completion_tokens": ctok, "tokens_estimated": a["tokens_estimated"] or b["tokens_estimated"],
+            "prefill_tps": a["prefill_tps"], "decode_tps": round((ctok - 1) / gen, 1) if gen > 0.5 else None,
+            "finish_reason": b["finish_reason"], "error": b["error"], "content": b["content"],
+            "reasoning": a["content"], "think_tokens": a["completion_tokens"], "forced_answer": True}
+
+
 # ---------------------------------------------------------------- prompts
 NAMES = ["Alder", "Birch", "Cedar", "Dahlia", "Elm", "Fern", "Grove", "Hazel", "Iris", "Juniper",
          "Laurel", "Maple", "Nettle", "Olive", "Poplar", "Quince", "Rowan", "Sorrel", "Tansy", "Willow"]
@@ -257,7 +372,13 @@ def bench(m, base, model, ctx, quick=False):
     def step(key, messages, max_tokens, limit):
         log(f"  {key}: start")
         mon.start()
-        r = chat(base, model, messages, max_tokens, samp, extra, limit)
+        if m.get("inkling_raw"):
+            mode = dict(m["inkling_raw"])
+            if isinstance(mode.get("think"), dict):
+                mode["think"] = mode["think"].get(key, 0)
+            r = ink_chat(base, model, messages, max_tokens, samp, limit, mode)
+        else:
+            r = chat(base, model, messages, max_tokens, samp, extra, limit)
         r.update(mon.stop())
         (out_dir / f"{key}.answer.md").write_text(
             f"# {key}\n\n## reasoning\n\n{r['reasoning']}\n\n## content\n\n{r['content']}\n")
@@ -289,7 +410,7 @@ def bench(m, base, model, ctx, quick=False):
         # needle in a haystack at ~85% of the context
         frac = 1.0
         for attempt in range(3):
-            n_tokens = int(min(NEEDLE_TOKENS, ctx - 4096) * frac)
+            n_tokens = int(min(m.get("needle_tokens", NEEDLE_TOKENS), ctx - 4096) * frac)
             text = haystack(2, int(n_tokens * ratio), NEEDLES)
             q = ("\n\nQuestion: using only the IMPORTANT NOTES in the records above, what is the access code of "
                  "the vault Kestrel, in which city is that vault, and who manages the office in that city? "

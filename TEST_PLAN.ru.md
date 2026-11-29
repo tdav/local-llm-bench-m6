@@ -133,6 +133,21 @@ python3 ~/Documents/AI/bench/configure_presets.py ~/Documents/AI/bench/results/l
 cd ~/Documents/AI/bench && caffeinate -is ./rerun.sh
 ```
 
+## Inkling 2 Mini с подобранными параметрами
+
+Inkling не выключает рассуждения через `reasoning_effort`, поэтому две отдельные конфигурации собирают её промпт сами
+(`inkling-2-mini-gguf-tuned`, `inkling-2-mini-mlx-tuned` в `models.json`, скрипт `tuned_inkling.sh`):
+
+- Скорость, длинный контекст и задача A: реплика модели открывается сразу как ответ, без рассуждений.
+- Задача B: до 8 192 токенов рассуждений (effort low), затем ответ запускается принудительно.
+- Сэмплинг: temperature 1.0, top_p 1.0, top_k 0 (на задаче A оказался лучше, чем 0.6 / 0.95 / 20).
+- Лимиты: задача A — 10 мин и 8 192 токена, задача B — 30 мин и 24 576 токенов.
+- MLX: движок MLX 1.15.2, контекст 32K, длинный контекст на 10 тысячах токенов (на более длинном не хватает памяти GPU).
+
+```bash
+cd ~/Documents/AI/bench && ./tuned_inkling.sh
+```
+
 ## Как запустить заново
 
 ```bash

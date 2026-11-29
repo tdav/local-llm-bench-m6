@@ -198,6 +198,81 @@
       }
     },
     {
+      "name": "inkling-2-mini-gguf-tuned",
+      "title": "Inkling 2 Mini, tuned (UD-Q4_K_XL, LM Studio llama.cpp)",
+      "runtime": "lmstudio",
+      "key": "inkling-2-mini",
+      "default_config": "unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-Q4_K_XL.gguf.json",
+      "preset": null,
+      "preset_name": "Inkling 2 Mini · 64K",
+      "ctx": [
+        65536
+      ],
+      "llama": true,
+      "kv_q8": true,
+      "mtp": false,
+      "sampling": {
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0
+      },
+      "max_out": 32768,
+      "bench_sampling": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0
+      },
+      "inkling_raw": {
+        "effort": "low",
+        "think": {
+          "speed": 0,
+          "needle": 0,
+          "task_a": 0,
+          "task_b": 8192
+        }
+      }
+    },
+    {
+      "name": "inkling-2-mini-mlx-tuned",
+      "title": "Inkling 2 Mini, tuned (4-bit, LM Studio MLX 1.15.2)",
+      "runtime": "lmstudio",
+      "key": "thinkingmachines/inkling-2-mini",
+      "default_config": "thinkingmachines/inkling-2-mini.json",
+      "preset": null,
+      "preset_name": "Inkling 2 Mini MLX · tuned",
+      "ctx": [
+        32768
+      ],
+      "llama": false,
+      "kv_q8": false,
+      "mtp": false,
+      "sampling": {
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0
+      },
+      "max_out": 32768,
+      "bench_sampling": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0
+      },
+      "inkling_raw": {
+        "effort": "low",
+        "think": {
+          "speed": 0,
+          "needle": 0,
+          "task_a": 0,
+          "task_b": 8192
+        }
+      },
+      "needle_tokens": 10000
+    },
+    {
       "name": "qwen3.6-35b-a3b-splash",
       "title": "Qwen3.6 35B-A3B (Splash/yuzu engine in LM Studio)",
       "runtime": "lmstudio",

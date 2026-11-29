@@ -5,5 +5,7 @@
   "qwen3.8-27b-mlx": 65536,
   "inkling-2-mini-gguf": 65536,
   "thinkingcap-27b-splash": 65536,
-  "qwen3.8-27b-forge-ane": 65472
+  "qwen3.8-27b-forge-ane": 65472,
+  "inkling-2-mini-gguf-tuned": 65536,
+  "inkling-2-mini-mlx-tuned": 32768
 }
