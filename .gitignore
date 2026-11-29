@@ -1,4 +1,3 @@
 __pycache__/
-*.pyc
 *.stdout
 .DS_Store
