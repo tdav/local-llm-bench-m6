@@ -1,0 +1,189 @@
+[2026-11-29 00:30:15] === run: ['lfm-3-coder-1.7b'] quick=True
+[2026-11-29 00:30:15] ### lfm-3-coder-1.7b
+[2026-11-29 00:30:20]   load ctx=131072: ok in 2s ['To use the model in the API/SDK, use the identifier "bench".']
+[2026-11-29 00:30:20]   speed: start
+[2026-11-29 00:30:37]   speed: 16.4s prompt=3370 out=1024 ttft=1.03 prefill=3260.9 decode=66.6 finish=length err=None
+[2026-11-29 00:30:37]   task_a: start
+[2026-11-29 00:34:59]   task_a: 262.7s prompt=666 out=16384 ttft=0.23 prefill=2867.0 decode=62.4 finish=length err=None
+[2026-11-29 00:34:59]   task_a: tests 0/None
+[2026-11-29 00:34:59] ### lfm-3-coder-1.7b done: ok
+[2026-11-29 00:35:03] === all done
+[2026-11-29 00:35:18] === run: ['lfm-3-coder-1.7b', 'qwen3.8-27b-pi', 'thinkingcap-27b-lmstudio', 'qwen3.8-27b-mlx', 'inkling-2-mini-gguf', 'inkling-2-mini-mlx', 'qwen3.6-35b-a3b-splash', 'thinkingcap-27b-splash', 'qwen3.8-27b-forge-ane'] quick=False
+[2026-11-29 00:35:18] ### lfm-3-coder-1.7b
+[2026-11-29 00:35:22]   load ctx=131072: ok in 1s ['To use the model in the API/SDK, use the identifier "bench".']
+[2026-11-29 00:35:22]   speed: start
+[2026-11-29 00:36:00]   speed: 38.1s prompt=13348 out=2048 ttft=4.08 prefill=3268.1 decode=60.1 finish=length err=None
+[2026-11-29 00:36:00]   needle: start
+[2026-11-29 00:37:25]   needle: 85.2s prompt=106097 out=490 ttft=71.89 prefill=1475.9 decode=36.6 finish=stop err=None
+[2026-11-29 00:37:25]   task_a: start
+[2026-11-29 00:41:46]   task_a: 260.3s prompt=666 out=16384 ttft=0.31 prefill=2158.5 decode=63.0 finish=length err=None
+[2026-11-29 00:41:46]   task_a: tests 0/None
+[2026-11-29 00:41:46]   task_b: start
+=== restart 2026-11-29 00:44:41: all models at 64K
+[2026-11-29 00:44:41] === run: ['lfm-3-coder-1.7b', 'qwen3.8-27b-pi', 'thinkingcap-27b-lmstudio', 'qwen3.8-27b-mlx', 'inkling-2-mini-gguf', 'inkling-2-mini-mlx', 'qwen3.6-35b-a3b-splash', 'thinkingcap-27b-splash', 'qwen3.8-27b-forge-ane'] quick=False
+[2026-11-29 00:44:41] ### lfm-3-coder-1.7b
+[2026-11-29 00:44:45]   load ctx=65536: ok in 1s ['To use the model in the API/SDK, use the identifier "bench".']
+[2026-11-29 00:44:45]   speed: start
+=== restart 2026-11-29 00:46:44: fast mode, no thinking, 2h budget
+[2026-11-29 00:46:44] === run: ['lfm-3-coder-1.7b', 'qwen3.8-27b-pi', 'thinkingcap-27b-lmstudio', 'qwen3.8-27b-mlx', 'inkling-2-mini-gguf', 'inkling-2-mini-mlx', 'qwen3.6-35b-a3b-splash', 'thinkingcap-27b-splash', 'qwen3.8-27b-forge-ane'] quick=False
+[2026-11-29 00:46:44] ### lfm-3-coder-1.7b (115 min of budget left)
+[2026-11-29 00:46:48]   load ctx=65536: ok in 1s ['To use the model in the API/SDK, use the identifier "bench".']
+[2026-11-29 00:46:49]   speed: start
+[2026-11-29 00:46:51]   speed: 2.4s prompt=8360 out=3 ttft=2.35 prefill=3553.2 decode=None finish=stop err=None
+[2026-11-29 00:46:51]   needle: start
+[2026-11-29 00:47:12]   needle: 21.5s prompt=32014 out=512 ttft=11.92 prefill=2685.8 decode=53.5 finish=length err=None
+[2026-11-29 00:47:12]   task_a: start
+[2026-11-29 00:47:43]   task_a: 30.9s prompt=667 out=2015 ttft=0.23 prefill=2867.5 decode=65.8 finish=stop err=None
+[2026-11-29 00:47:43]   task_a: tests 27/44
+[2026-11-29 00:47:43]   task_b: start
+[2026-11-29 00:48:34]   task_b: 50.4s prompt=1159 out=3253 ttft=0.34 prefill=3401.7 decode=65.0 finish=stop err=None
+[2026-11-29 00:48:34]   task_b: tests 4/52
+[2026-11-29 00:48:34] ### lfm-3-coder-1.7b done: ok
+[2026-11-29 00:48:34] ### qwen3.8-27b-pi (113 min of budget left)
+[2026-11-29 00:48:42]   load ctx=65536: ok in 4s ['To use the model in the API/SDK, use the identifier "bench".']
+[2026-11-29 00:48:42]   speed: start
+[2026-11-29 00:49:31]   speed: 48.5s prompt=10352 out=2 ttft=48.38 prefill=214.0 decode=None finish=stop err=None
+[2026-11-29 00:49:31]   needle: start
+[2026-11-29 00:52:28]   needle: 176.9s prompt=32202 out=14 ttft=175.15 prefill=183.9 decode=7.3 finish=stop err=None
+[2026-11-29 00:52:28]   task_a: start
+[2026-11-29 00:54:07]   task_a: 99.8s prompt=726 out=812 ttft=3.74 prefill=194.2 decode=8.4 finish=stop err=None
+[2026-11-29 00:54:07]   task_a: tests 41/44
+[2026-11-29 00:54:07]   task_b: start
+[2026-11-29 01:03:08]   task_b: 540.1s prompt=None out=4552 ttft=5.58 prefill=None decode=8.5 finish=timeout err=time limit 540s reached
+[2026-11-29 01:03:08]   task_b: tests 0/None
+[2026-11-29 01:03:08] ### qwen3.8-27b-pi done: ok
+[2026-11-29 01:03:08] ### thinkingcap-27b-lmstudio (99 min of budget left)
+[2026-11-29 01:03:18]   load ctx=65536: ok in 6s ['To use the model in the API/SDK, use the identifier "bench".']
+[2026-11-29 01:03:19]   speed: start
+[2026-11-29 01:04:09]   speed: 50.1s prompt=10352 out=2 ttft=49.94 prefill=207.3 decode=None finish=stop err=None
+[2026-11-29 01:04:09]   needle: start
+[2026-11-29 01:07:10]   needle: 180.8s prompt=32202 out=14 ttft=179.84 prefill=179.1 decode=13.2 finish=stop err=None
+[2026-11-29 01:07:10]   task_a: start
+[2026-11-29 01:08:14]   task_a: 64.1s prompt=726 out=1116 ttft=3.97 prefill=183.0 decode=18.5 finish=stop err=None
+[2026-11-29 01:08:14]   task_a: tests 44/44
+[2026-11-29 01:08:14]   task_b: start
+[2026-11-29 01:10:41]   task_b: 147.2s prompt=1175 out=2699 ttft=5.93 prefill=198.3 decode=19.1 finish=stop err=None
+[2026-11-29 01:10:41]   task_b: tests 48/52
+[2026-11-29 01:10:41] ### thinkingcap-27b-lmstudio done: ok
+[2026-11-29 01:10:41] ### qwen3.8-27b-mlx (91 min of budget left)
+[2026-11-29 01:11:51]   load ctx=65536: ok in 66s ['To use the model in the API/SDK, use the identifier "bench".']
+[2026-11-29 01:11:58]   speed: start
+[2026-11-29 01:13:00]   speed: 62.1s prompt=10392 out=256 ttft=34.51 prefill=301.1 decode=9.2 finish=length err=None
+[2026-11-29 01:13:00]   needle: start
+[2026-11-29 01:15:20]   needle: 140.2s prompt=32125 out=172 ttft=118.38 prefill=271.4 decode=7.8 finish=stop err=None
+[2026-11-29 01:15:20]   task_a: start
+[2026-11-29 01:20:20]   task_a: 300.2s prompt=None out=1410 ttft=3.18 prefill=None decode=4.7 finish=timeout err=time limit 300s reached
+[2026-11-29 01:20:20]   task_a: tests 0/None
+[2026-11-29 01:20:20]   task_b: start
+[2026-11-29 01:29:20]   task_b: 540.2s prompt=None out=2529 ttft=4.65 prefill=None decode=4.7 finish=timeout err=time limit 540s reached
+[2026-11-29 01:29:20]   task_b: tests 0/None
+[2026-11-29 01:29:20] ### qwen3.8-27b-mlx done: ok
+[2026-11-29 01:29:20] ### inkling-2-mini-gguf (72 min of budget left)
+[2026-11-29 01:29:33]   load ctx=65536: ok in 8s ['To use the model in the API/SDK, use the identifier "bench".']
+[2026-11-29 01:29:36]   speed: start
+[2026-11-29 01:30:30]   speed: 54.6s prompt=8832 out=256 ttft=43.38 prefill=203.6 decode=22.8 finish=length err=None
+[2026-11-29 01:30:30]   needle: start
+[2026-11-29 01:34:15]   needle: 224.5s prompt=31975 out=220 ttft=213.96 prefill=149.4 decode=20.7 finish=stop err=None
+[2026-11-29 01:34:15]   task_a: start
+[2026-11-29 01:38:38]   task_a: 263.2s prompt=762 out=6144 ttft=3.28 prefill=232.4 decode=23.6 finish=length err=None
+[2026-11-29 01:38:38]   task_a: tests 0/None
+[2026-11-29 01:38:38]   task_b: start
+[2026-11-29 01:47:33]   task_b: 535.2s prompt=1298 out=12288 ttft=5.74 prefill=225.9 decode=23.2 finish=length err=None
+[2026-11-29 01:47:33]   task_b: tests 0/None
+[2026-11-29 01:47:33] ### inkling-2-mini-gguf done: ok
+[2026-11-29 01:47:33] ### inkling-2-mini-mlx (54 min of budget left)
+[2026-11-29 01:47:43]   load ctx=65536: FAILED in 4s ['\x1b[K\x1b[?25hError: Engine protocol runtime omlx-server for 6XaD6qhXVsrLdxaBEyj+Xi/x exited before becoming healthy. exitCode=null, signal=SIGTERM']
+[2026-11-29 01:47:43] ### inkling-2-mini-mlx done: model did not load
+[2026-11-29 01:47:43] ### qwen3.6-35b-a3b-splash (54 min of budget left)
+[2026-11-29 01:47:46]   load ctx=65536: FAILED in 0s ["\x1b[K\x1b[?25hError: Splash requires a GGUF or MLX target, got 'splash'."]
+[2026-11-29 01:47:46]   load ctx=32768: FAILED in 0s ["\x1b[K\x1b[?25hError: Splash requires a GGUF or MLX target, got 'splash'."]
+[2026-11-29 01:47:47] ### qwen3.6-35b-a3b-splash done: model did not load
+[2026-11-29 01:47:47] ### thinkingcap-27b-splash (54 min of budget left)
+[2026-11-29 01:48:08]   start start-splash.sh: rc=0 ['Ready: http://127.0.0.1:8000/v1, model thinkingcap-qwen3.8-27b-npu']
+[2026-11-29 01:48:08]   speed: start
+[2026-11-29 01:48:26]   speed: 17.1s prompt=10352 out=2 ttft=17.0 prefill=608.9 decode=None finish=stop err=None
+[2026-11-29 01:48:26]   needle: start
+[2026-11-29 01:49:27]   needle: 61.3s prompt=32202 out=14 ttft=60.88 prefill=529.0 decode=None finish=stop err=None
+[2026-11-29 01:49:27]   task_a: start
+[2026-11-29 01:49:45]   task_a: 18.4s prompt=726 out=820 ttft=1.61 prefill=450.3 decode=48.8 finish=stop err=None
+[2026-11-29 01:49:45]   task_a: tests 42/44
+[2026-11-29 01:49:45]   task_b: start
+[2026-11-29 01:51:18]   task_b: 92.8s prompt=1175 out=4361 ttft=2.29 prefill=512.4 decode=48.2 finish=stop err=None
+[2026-11-29 01:51:18]   task_b: tests 3/52
+[2026-11-29 01:51:18] ### thinkingcap-27b-splash done: ok
+[2026-11-29 01:51:18] ### qwen3.8-27b-forge-ane (50 min of budget left)
+[2026-11-29 01:51:30]   start start-forge.sh: rc=0 ['ANE compile mode policy: m6 (ioreg soc-generation) -> bonded mode 2']
+[2026-11-29 01:51:31]   speed: start
+[2026-11-29 01:52:12]   speed: 41.7s prompt=10352 out=256 ttft=35.72 prefill=289.8 decode=42.7 finish=length err=None
+[2026-11-29 01:52:12]   needle: start
+[2026-11-29 01:54:18]   needle: 125.3s prompt=32202 out=13 ttft=125.2 prefill=257.2 decode=None finish=stop err=None
+[2026-11-29 01:54:18]   task_a: start
+[2026-11-29 01:54:35]   task_a: 17.3s prompt=726 out=737 ttft=2.97 prefill=244.6 decode=51.4 finish=stop err=None
+[2026-11-29 01:54:35]   task_a: tests 42/44
+[2026-11-29 01:54:35]   task_b: start
+[2026-11-29 01:55:40]   task_b: 64.8s prompt=1175 out=3106 ttft=4.39 prefill=267.7 decode=51.4 finish=stop err=None
+[2026-11-29 01:57:41]   task_b: tests 0/None
+[2026-11-29 01:57:41] ### qwen3.8-27b-forge-ane done: ok
+[2026-11-29 01:57:45] === all done
+=== rerun 2026-11-29 02:09:03: engine mlx-llm 1.15.2 for MLX
+Already selected mlx-llm-mac-arm64-apple-metal-nax-advsimd@1.15.2 for MLX
+[2026-11-29 02:09:03] === run: ['qwen3.8-27b-mlx'] quick=False
+[2026-11-29 02:09:03] ### qwen3.8-27b-mlx (600 min of budget left)
+[2026-11-29 02:09:13]   load ctx=65536: ok in 7s ['To use the model in the API/SDK, use the identifier "bench".']
+[2026-11-29 02:09:16]   speed: start
+[2026-11-29 02:10:20]   speed: 63.7s prompt=10392 out=256 ttft=35.27 prefill=294.7 decode=9.0 finish=length err=None
+[2026-11-29 02:10:20]   needle: start
+[2026-11-29 02:12:48]   needle: 148.0s prompt=32125 out=195 ttft=123.2 prefill=260.8 decode=7.8 finish=stop err=None
+[2026-11-29 02:12:48]   task_a: start
+[2026-11-29 02:27:50]   task_a: 901.6s prompt=766 out=8192 ttft=2.79 prefill=274.7 decode=9.1 finish=length err=None
+[2026-11-29 02:27:50]   task_a: tests 0/None
+[2026-11-29 02:27:50]   task_b: start
+[2026-11-29 02:58:11]   task_b: 1821.8s prompt=1215 out=16384 ttft=4.17 prefill=291.6 decode=9.0 finish=length err=None
+[2026-11-29 02:58:11]   task_b: tests 0/None
+[2026-11-29 02:58:11] ### qwen3.8-27b-mlx done: ok
+[2026-11-29 02:58:15] === all done
+=== limits from Qwen3.8 MLX: {"task_a": 960, "task_b": 1860, "speed": 300, "needle": 900}
+[2026-11-29 02:58:15] === run: ['inkling-2-mini-gguf', 'inkling-2-mini-mlx'] quick=False
+[2026-11-29 02:58:15] ### inkling-2-mini-gguf (600 min of budget left)
+[2026-11-29 02:58:25]   load ctx=65536: ok in 6s ['To use the model in the API/SDK, use the identifier "bench".']
+[2026-11-29 02:58:27]   speed: start
+[2026-11-29 02:59:20]   speed: 52.4s prompt=8832 out=256 ttft=42.19 prefill=209.3 decode=25.0 finish=length err=None
+[2026-11-29 02:59:20]   needle: start
+[2026-11-29 03:03:01]   needle: 221.2s prompt=31975 out=205 ttft=211.93 prefill=150.9 decode=22.0 finish=stop err=None
+[2026-11-29 03:03:01]   task_a: start
+[2026-11-29 03:09:20]   task_a: 379.0s prompt=762 out=9502 ttft=3.09 prefill=246.7 decode=25.3 finish=stop err=None
+[2026-11-29 03:09:20]   task_a: tests 42/44
+[2026-11-29 03:09:20]   task_b: start
+[2026-11-29 03:32:35]   task_b: 1395.2s prompt=1298 out=32768 ttft=5.5 prefill=235.9 decode=23.6 finish=length err=None
+[2026-11-29 03:32:35]   task_b: tests 0/None
+[2026-11-29 03:32:35] ### inkling-2-mini-gguf done: ok
+[2026-11-29 03:32:35] ### inkling-2-mini-mlx (566 min of budget left)
+[2026-11-29 03:32:48]   load ctx=65536: ok in 7s ['To use the model in the API/SDK, use the identifier "bench".']
+[2026-11-29 03:32:54]   speed: start
+[2026-11-29 03:33:21]   speed: 27.3s prompt=8832 out=256 ttft=18.41 prefill=479.7 decode=28.7 finish=length err=None
+[2026-11-29 03:33:21]   needle: start
+[2026-11-29 03:33:45]   needle: 24.3s prompt=None out=0 ttft=None prefill=None decode=None finish=None err={'message': 'Error in iterating prediction stream: Exception: Encountered fatal exception in the backend generation thread: Traceback (most recent call last):\n  File "~/.lmstudio/extensions/backends/vendor/_amphibian/app-mlx-generate-mac26-arm64@44/lib/python3.11/site-packages/mlx_engine/model_kit/batched_vision/model_kit.py", line 403, in _generate_with_exception_handling\n    self._generate()\n  File "~/.lmstudio/extensions/backends/vendor/_amphibian/app-mlx-generate-m
+[2026-11-29 03:33:45]   task_a: start
+[2026-11-29 03:33:45]   task_a: 0.0s prompt=None out=0 ttft=None prefill=None decode=None finish=None err={'message': 'Error in iterating prediction stream: Exception: Encountered fatal exception in the backend generation thread: Traceback (most recent call last):\n  File "~/.lmstudio/extensions/backends/vendor/_amphibian/app-mlx-generate-mac26-arm64@44/lib/python3.11/site-packages/mlx_engine/model_kit/batched_vision/model_kit.py", line 403, in _generate_with_exception_handling\n    self._generate()\n  File "~/.lmstudio/extensions/backends/vendor/_amphibian/app-mlx-generate-m
+[2026-11-29 03:33:45]   task_a: tests 0/None
+[2026-11-29 03:33:45]   task_b: start
+[2026-11-29 03:33:45]   task_b: 0.1s prompt=None out=0 ttft=None prefill=None decode=None finish=None err={'message': 'The model has crashed without additional information. (Exit code: null)'}
+[2026-11-29 03:33:45]   task_b: tests 0/None
+[2026-11-29 03:33:45] ### inkling-2-mini-mlx done: ok
+[2026-11-29 03:33:49] === all done
+[2026-11-29 03:33:49] === run: ['qwen3.8-27b-pi', 'qwen3.8-27b-forge-ane'] quick=False
+[2026-11-29 03:33:49] ### qwen3.8-27b-pi (600 min of budget left)
+[2026-11-29 03:33:56]   load ctx=65536: ok in 4s ['To use the model in the API/SDK, use the identifier "bench".']
+[2026-11-29 03:33:57]   task_b: start
+[2026-11-29 03:42:04]   task_b: 486.6s prompt=1175 out=4114 ttft=5.56 prefill=211.5 decode=8.5 finish=stop err=None
+[2026-11-29 03:42:04]   task_b: tests 48/52
+[2026-11-29 03:42:04] ### qwen3.8-27b-pi done: ok
+[2026-11-29 03:42:04] ### qwen3.8-27b-forge-ane (592 min of budget left)
+[2026-11-29 03:42:13]   start start-forge.sh: rc=0 ['ANE compile mode policy: m6 (ioreg soc-generation) -> bonded mode 2']
+[2026-11-29 03:42:13]   task_b: start
+[2026-11-29 03:44:40]   task_b: 146.4s prompt=1175 out=6081 ttft=4.58 prefill=256.6 decode=42.9 finish=stop err=None
+[2026-11-29 03:44:40]   task_b: tests 14/52
+[2026-11-29 03:44:40] ### qwen3.8-27b-forge-ane done: ok
+[2026-11-29 03:44:44] === all done
+Selected omlx-mac-arm64-apple-metal-nax-advsimd@0.6.0 for MLX
+=== rerun done 2026-11-29 03:44:44, MLX engine restored to oMLX 0.6.0

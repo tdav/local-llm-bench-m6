@@ -1,0 +1,110 @@
+{
+  "name": "inkling-2-mini-mlx",
+  "title": "Inkling 2 Mini (safetensors, LM Studio MLX)",
+  "runtime": "lmstudio",
+  "ctx": 65536,
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 0,
+    "top_p": 1.0,
+    "min_p": 0.0
+  },
+  "started": "2026-11-29 03:32:48",
+  "steps": {
+    "speed": {
+      "ttft_s": 18.41,
+      "total_s": 27.3,
+      "prompt_tokens": 8832,
+      "completion_tokens": 256,
+      "tokens_estimated": false,
+      "prefill_tps": 479.7,
+      "decode_tps": 28.7,
+      "finish_reason": "length",
+      "error": null,
+      "gpu_w_avg": 12.0,
+      "ane_w_avg": 0.0,
+      "chip_w_avg": 23.7,
+      "gpu_w_max": 15.4,
+      "ane_w_max": 0.0,
+      "mem_used_gb_max": 28.5,
+      "swap_gb_max": 2.28,
+      "reasoning_chars": 992
+    },
+    "needle": {
+      "ttft_s": null,
+      "total_s": 24.3,
+      "prompt_tokens": null,
+      "completion_tokens": 0,
+      "tokens_estimated": true,
+      "prefill_tps": null,
+      "decode_tps": null,
+      "finish_reason": null,
+      "error": "{'message': 'Error in iterating prediction stream: Exception: Encountered fatal exception in the backend generation thread: Traceback (most recent call last):\\n  File \"~/.lmstudio/extensions/backends/vendor/_amphibian/app-mlx-generate-mac26-arm64@44/lib/python3.11/site-packages/mlx_engine/model_kit/batched_vision/model_kit.py\", line 403, in _generate_with_exception_handling\\n    self._generate()\\n  File \"~/.lmstudio/extensions/backends/vendor/_amphibian/app-mlx-generate-m",
+      "gpu_w_avg": 14.3,
+      "ane_w_avg": 0.0,
+      "chip_w_avg": 24.9,
+      "gpu_w_max": 16.0,
+      "ane_w_max": 0.0,
+      "mem_used_gb_max": 28.8,
+      "swap_gb_max": 2.28,
+      "reasoning_chars": 0,
+      "needle_found": 0
+    },
+    "task_a": {
+      "ttft_s": null,
+      "total_s": 0.0,
+      "prompt_tokens": null,
+      "completion_tokens": 0,
+      "tokens_estimated": true,
+      "prefill_tps": null,
+      "decode_tps": null,
+      "finish_reason": null,
+      "error": "{'message': 'Error in iterating prediction stream: Exception: Encountered fatal exception in the backend generation thread: Traceback (most recent call last):\\n  File \"~/.lmstudio/extensions/backends/vendor/_amphibian/app-mlx-generate-mac26-arm64@44/lib/python3.11/site-packages/mlx_engine/model_kit/batched_vision/model_kit.py\", line 403, in _generate_with_exception_handling\\n    self._generate()\\n  File \"~/.lmstudio/extensions/backends/vendor/_amphibian/app-mlx-generate-m",
+      "gpu_w_avg": null,
+      "ane_w_avg": null,
+      "chip_w_avg": null,
+      "gpu_w_max": null,
+      "ane_w_max": null,
+      "mem_used_gb_max": 27.2,
+      "swap_gb_max": 2.27,
+      "reasoning_chars": 0,
+      "tests": {
+        "passed": 0,
+        "total": null,
+        "failures": [
+          "no code in answer"
+        ]
+      }
+    },
+    "task_b": {
+      "ttft_s": null,
+      "total_s": 0.1,
+      "prompt_tokens": null,
+      "completion_tokens": 0,
+      "tokens_estimated": true,
+      "prefill_tps": null,
+      "decode_tps": null,
+      "finish_reason": null,
+      "error": "{'message': 'The model has crashed without additional information. (Exit code: null)'}",
+      "gpu_w_avg": null,
+      "ane_w_avg": null,
+      "chip_w_avg": null,
+      "gpu_w_max": null,
+      "ane_w_max": null,
+      "mem_used_gb_max": 27.2,
+      "swap_gb_max": 2.27,
+      "reasoning_chars": 0,
+      "tests": {
+        "passed": 0,
+        "total": null,
+        "failures": [
+          "no code in answer"
+        ]
+      }
+    }
+  },
+  "warmup_s": 6.0,
+  "chars_per_token": 3.63,
+  "finished": "2026-11-29 03:33:45",
+  "load_s": 7.1
+}

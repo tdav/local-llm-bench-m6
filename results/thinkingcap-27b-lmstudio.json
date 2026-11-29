@@ -1,0 +1,111 @@
+{
+  "name": "thinkingcap-27b-lmstudio",
+  "title": "ThinkingCap Qwen3.8 27B (Q4_K_M + MTP, LM Studio llama.cpp)",
+  "runtime": "lmstudio",
+  "ctx": 65536,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0
+  },
+  "started": "2026-11-29 01:03:18",
+  "steps": {
+    "speed": {
+      "ttft_s": 49.94,
+      "total_s": 50.1,
+      "prompt_tokens": 10352,
+      "completion_tokens": 2,
+      "tokens_estimated": false,
+      "prefill_tps": 207.3,
+      "decode_tps": null,
+      "finish_reason": "stop",
+      "error": null,
+      "gpu_w_avg": 21.1,
+      "ane_w_avg": 0.0,
+      "chip_w_avg": 29.1,
+      "gpu_w_max": 21.7,
+      "ane_w_max": 0.0,
+      "mem_used_gb_max": 26.9,
+      "swap_gb_max": 1.56,
+      "reasoning_chars": 0
+    },
+    "needle": {
+      "ttft_s": 179.84,
+      "total_s": 180.8,
+      "prompt_tokens": 32202,
+      "completion_tokens": 14,
+      "tokens_estimated": false,
+      "prefill_tps": 179.1,
+      "decode_tps": 13.2,
+      "finish_reason": "stop",
+      "error": null,
+      "gpu_w_avg": 20.5,
+      "ane_w_avg": 0.0,
+      "chip_w_avg": 28.6,
+      "gpu_w_max": 21.3,
+      "ane_w_max": 0.0,
+      "mem_used_gb_max": 26.6,
+      "swap_gb_max": 1.56,
+      "reasoning_chars": 0,
+      "needle_found": 3
+    },
+    "task_a": {
+      "ttft_s": 3.97,
+      "total_s": 64.1,
+      "prompt_tokens": 726,
+      "completion_tokens": 1116,
+      "tokens_estimated": false,
+      "prefill_tps": 183.0,
+      "decode_tps": 18.5,
+      "finish_reason": "stop",
+      "error": null,
+      "gpu_w_avg": 16.4,
+      "ane_w_avg": 0.0,
+      "chip_w_avg": 26.8,
+      "gpu_w_max": 21.4,
+      "ane_w_max": 0.0,
+      "mem_used_gb_max": 29.1,
+      "swap_gb_max": 2.42,
+      "reasoning_chars": 0,
+      "tests": {
+        "passed": 44,
+        "total": 44,
+        "failures": []
+      }
+    },
+    "task_b": {
+      "ttft_s": 5.93,
+      "total_s": 147.2,
+      "prompt_tokens": 1175,
+      "completion_tokens": 2699,
+      "tokens_estimated": false,
+      "prefill_tps": 198.3,
+      "decode_tps": 19.1,
+      "finish_reason": "stop",
+      "error": null,
+      "gpu_w_avg": 16.7,
+      "ane_w_avg": 0.0,
+      "chip_w_avg": 27.0,
+      "gpu_w_max": 22.5,
+      "ane_w_max": 0.0,
+      "mem_used_gb_max": 29.1,
+      "swap_gb_max": 3.84,
+      "reasoning_chars": 0,
+      "tests": {
+        "passed": 48,
+        "total": 52,
+        "failures": [
+          "text looks like error",
+          "first error wins",
+          "cycle priority",
+          "long chain 5000 (RecursionError)"
+        ]
+      }
+    }
+  },
+  "warmup_s": 0.9,
+  "chars_per_token": 3.1,
+  "finished": "2026-11-29 01:10:41",
+  "load_s": 6.0
+}

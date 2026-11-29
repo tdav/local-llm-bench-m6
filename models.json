@@ -1,0 +1,287 @@
+{
+  "_comment": "Tuned per-model settings (sources in TEST_PLAN.md). 'sampling' = thinking mode, written to LM Studio presets. 'bench_sampling' + 'extra_body' = fast non-thinking mode used by run_all.py (2-hour budget). All models at 64K.",
+  "models": [
+    {
+      "name": "lfm-3-coder-1.7b",
+      "title": "LFM-3 Coder Claude Distill 1.7B (Q8_0, LM Studio llama.cpp)",
+      "runtime": "lmstudio",
+      "key": "lfm-3-coder-claude-distill",
+      "default_config": "mradermacher/LFM-3-Coder-Claude-Distill-GGUF/LFM-3-Coder-Claude-Distill.Q8_0.gguf.json",
+      "preset": "lfm-3-coder-tuned",
+      "preset_name": "LFM-3 Coder 1.7B · code",
+      "ctx": [
+        65536
+      ],
+      "llama": true,
+      "kv_q8": false,
+      "mtp": false,
+      "sampling": {
+        "temperature": 0.1,
+        "top_k": 50,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "repeat_penalty": 1.1
+      },
+      "max_out": 16384,
+      "extra_body": {
+        "reasoning_effort": "none"
+      },
+      "bench_sampling": {
+        "temperature": 0.1,
+        "top_k": 50,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "repeat_penalty": 1.1
+      }
+    },
+    {
+      "name": "qwen3.8-27b-pi",
+      "title": "Qwen3.8 27B Pi (Q4_K_M, LM Studio llama.cpp)",
+      "runtime": "lmstudio",
+      "key": "qwen3.8-27b-pi",
+      "default_config": "bytkim/Qwen3.8-27B-pi-GGUF/Qwen3.8-27B-pi-Q4_K_M.gguf.json",
+      "preset": "qwen3-8-27b-pi",
+      "preset_name": "Qwen3.8 27B Pi · 64K",
+      "ctx": [
+        65536
+      ],
+      "llama": true,
+      "kv_q8": true,
+      "mtp": false,
+      "sampling": {
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "min_p": 0.0
+      },
+      "max_out": 32768,
+      "extra_body": {
+        "reasoning_effort": "none"
+      },
+      "bench_sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0
+      }
+    },
+    {
+      "name": "thinkingcap-27b-lmstudio",
+      "title": "ThinkingCap Qwen3.8 27B (Q4_K_M + MTP, LM Studio llama.cpp)",
+      "runtime": "lmstudio",
+      "key": "thinkingcap-qwen3.8-27b",
+      "default_config": "bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF/ThinkingCap-Qwen3.8-27B-Q4_K_M.gguf.json",
+      "preset": "thinkingcap-qwen3-8-27b",
+      "preset_name": "ThinkingCap Qwen3.8 27B · 64K",
+      "ctx": [
+        65536
+      ],
+      "llama": true,
+      "kv_q8": true,
+      "mtp": true,
+      "sampling": {
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "min_p": 0.0
+      },
+      "max_out": 32768,
+      "extra_body": {
+        "reasoning_effort": "none"
+      },
+      "bench_sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0
+      }
+    },
+    {
+      "name": "qwen3.8-27b-mlx",
+      "title": "Qwen3.8 27B MLX 4-bit (LM Studio MLX)",
+      "runtime": "lmstudio",
+      "key": "qwen3.8-27b-mlx",
+      "default_config": "lmstudio-community/Qwen3.8-27B-MLX-4bit.json",
+      "preset": "qwen3-8-27b-mlx-tuned",
+      "preset_name": "Qwen3.8 27B MLX · tuned",
+      "ctx": [
+        65536,
+        32768
+      ],
+      "llama": false,
+      "kv_q8": false,
+      "mtp": false,
+      "sampling": {
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "min_p": 0.0
+      },
+      "max_out": 32768,
+      "extra_body": {
+        "reasoning_effort": "none"
+      },
+      "bench_sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0
+      }
+    },
+    {
+      "name": "inkling-2-mini-gguf",
+      "title": "Inkling 2 Mini (UD-Q4_K_XL, LM Studio llama.cpp)",
+      "runtime": "lmstudio",
+      "key": "inkling-2-mini",
+      "default_config": "unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-Q4_K_XL.gguf.json",
+      "preset": "inkling-2-mini-tuned",
+      "preset_name": "Inkling 2 Mini · 64K",
+      "ctx": [
+        65536
+      ],
+      "llama": true,
+      "kv_q8": true,
+      "mtp": false,
+      "sampling": {
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0
+      },
+      "max_out": 32768,
+      "extra_body": {
+        "chat_template_kwargs": {
+          "reasoning_effort": "minimal"
+        }
+      },
+      "bench_sampling": {
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0
+      }
+    },
+    {
+      "name": "inkling-2-mini-mlx",
+      "title": "Inkling 2 Mini (safetensors, LM Studio MLX)",
+      "runtime": "lmstudio",
+      "key": "thinkingmachines/inkling-2-mini",
+      "default_config": "thinkingmachines/inkling-2-mini.json",
+      "preset": "inkling-2-mini-mlx-tuned",
+      "preset_name": "Inkling 2 Mini MLX · tuned",
+      "ctx": [
+        65536,
+        32768,
+        16384,
+        8192
+      ],
+      "llama": false,
+      "kv_q8": false,
+      "mtp": false,
+      "sampling": {
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0
+      },
+      "max_out": 32768,
+      "extra_body": {
+        "chat_template_kwargs": {
+          "reasoning_effort": "minimal"
+        }
+      },
+      "bench_sampling": {
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "min_p": 0.0
+      }
+    },
+    {
+      "name": "qwen3.6-35b-a3b-splash",
+      "title": "Qwen3.6 35B-A3B (Splash/yuzu engine in LM Studio)",
+      "runtime": "lmstudio",
+      "key": "qwen3.6-35b-a3b-splash",
+      "default_config": null,
+      "preset": "qwen3-6-splash-32gb",
+      "preset_name": "Qwen3.6 Splash · 32GB coding",
+      "ctx": [
+        65536,
+        32768
+      ],
+      "llama": false,
+      "kv_q8": false,
+      "mtp": false,
+      "sampling": {
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95,
+        "min_p": 0.0
+      },
+      "max_out": 32768,
+      "extra_body": {
+        "reasoning_effort": "none"
+      },
+      "bench_sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0
+      }
+    },
+    {
+      "name": "thinkingcap-27b-splash",
+      "title": "ThinkingCap Qwen3.8 27B (Splash GPU+ANE + DFlash2, script)",
+      "runtime": "splash",
+      "model": "thinkingcap-qwen3.8-27b-npu",
+      "base_url": "http://127.0.0.1:8000/v1",
+      "ctx": [
+        65536
+      ],
+      "sampling": {
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "min_p": 0.0
+      },
+      "max_out": 32768,
+      "extra_body": {
+        "reasoning_effort": "none"
+      },
+      "bench_sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0
+      }
+    },
+    {
+      "name": "qwen3.8-27b-forge-ane",
+      "title": "Qwen3.8 27B (ANEMLL Forge, Neural Engine only, script)",
+      "runtime": "forge",
+      "model": "qwen38-27b-ane",
+      "base_url": "http://127.0.0.1:8765/v1",
+      "ctx": [
+        65472
+      ],
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "sampling": {
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "min_p": 0.0
+      },
+      "max_out": 32768,
+      "bench_sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0
+      }
+    }
+  ]
+}

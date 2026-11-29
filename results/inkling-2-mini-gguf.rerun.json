@@ -1,0 +1,111 @@
+{
+  "name": "inkling-2-mini-gguf",
+  "title": "Inkling 2 Mini (UD-Q4_K_XL, LM Studio llama.cpp)",
+  "runtime": "lmstudio",
+  "ctx": 65536,
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 0,
+    "top_p": 1.0,
+    "min_p": 0.0
+  },
+  "started": "2026-11-29 02:58:25",
+  "steps": {
+    "speed": {
+      "ttft_s": 42.19,
+      "total_s": 52.4,
+      "prompt_tokens": 8832,
+      "completion_tokens": 256,
+      "tokens_estimated": false,
+      "prefill_tps": 209.3,
+      "decode_tps": 25.0,
+      "finish_reason": "length",
+      "error": null,
+      "gpu_w_avg": 15.4,
+      "ane_w_avg": 0.0,
+      "chip_w_avg": 23.3,
+      "gpu_w_max": 17.3,
+      "ane_w_max": 0.0,
+      "mem_used_gb_max": 30.4,
+      "swap_gb_max": 1.97,
+      "reasoning_chars": 955
+    },
+    "needle": {
+      "ttft_s": 211.93,
+      "total_s": 221.2,
+      "prompt_tokens": 31975,
+      "completion_tokens": 205,
+      "tokens_estimated": false,
+      "prefill_tps": 150.9,
+      "decode_tps": 22.0,
+      "finish_reason": "stop",
+      "error": null,
+      "gpu_w_avg": 16.9,
+      "ane_w_avg": 0.0,
+      "chip_w_avg": 23.9,
+      "gpu_w_max": 18.0,
+      "ane_w_max": 0.0,
+      "mem_used_gb_max": 30.4,
+      "swap_gb_max": 2.15,
+      "reasoning_chars": 596,
+      "needle_found": 3
+    },
+    "task_a": {
+      "ttft_s": 3.09,
+      "total_s": 379.0,
+      "prompt_tokens": 762,
+      "completion_tokens": 9502,
+      "tokens_estimated": false,
+      "prefill_tps": 246.7,
+      "decode_tps": 25.3,
+      "finish_reason": "stop",
+      "error": null,
+      "gpu_w_avg": 10.5,
+      "ane_w_avg": 0.0,
+      "chip_w_avg": 21.1,
+      "gpu_w_max": 16.3,
+      "ane_w_max": 0.0,
+      "mem_used_gb_max": 30.4,
+      "swap_gb_max": 3.04,
+      "reasoning_chars": 24708,
+      "tests": {
+        "passed": 42,
+        "total": 44,
+        "failures": [
+          "unit basic (ValueError)",
+          "unit all (ValueError)"
+        ]
+      }
+    },
+    "task_b": {
+      "ttft_s": 5.5,
+      "total_s": 1395.2,
+      "prompt_tokens": 1298,
+      "completion_tokens": 32768,
+      "tokens_estimated": false,
+      "prefill_tps": 235.9,
+      "decode_tps": 23.6,
+      "finish_reason": "length",
+      "error": null,
+      "gpu_w_avg": 11.1,
+      "ane_w_avg": 0.0,
+      "chip_w_avg": 21.8,
+      "gpu_w_max": 16.5,
+      "ane_w_max": 0.6,
+      "mem_used_gb_max": 30.7,
+      "swap_gb_max": 3.7,
+      "reasoning_chars": 106652,
+      "tests": {
+        "passed": 0,
+        "total": null,
+        "failures": [
+          "no code in answer"
+        ]
+      }
+    }
+  },
+  "warmup_s": 2.7,
+  "chars_per_token": 3.63,
+  "finished": "2026-11-29 03:32:35",
+  "load_s": 6.1
+}

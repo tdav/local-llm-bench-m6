@@ -1,0 +1,6 @@
+{
+  "name": "inkling-2-mini-mlx",
+  "title": "Inkling 2 Mini (safetensors, LM Studio MLX)",
+  "runtime": "lmstudio",
+  "fatal": "model did not load"
+}

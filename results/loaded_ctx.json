@@ -1,0 +1,9 @@
+{
+  "lfm-3-coder-1.7b": 65536,
+  "qwen3.8-27b-pi": 65536,
+  "thinkingcap-27b-lmstudio": 65536,
+  "qwen3.8-27b-mlx": 65536,
+  "inkling-2-mini-gguf": 65536,
+  "thinkingcap-27b-splash": 65536,
+  "qwen3.8-27b-forge-ane": 65472
+}

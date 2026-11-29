@@ -1,0 +1,47 @@
+{
+  "name": "qwen3.8-27b-pi",
+  "title": "Qwen3.8 27B Pi (Q4_K_M, LM Studio llama.cpp)",
+  "runtime": "lmstudio",
+  "ctx": 65536,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0
+  },
+  "started": "2026-11-29 03:33:56",
+  "steps": {
+    "task_b": {
+      "ttft_s": 5.56,
+      "total_s": 486.6,
+      "prompt_tokens": 1175,
+      "completion_tokens": 4114,
+      "tokens_estimated": false,
+      "prefill_tps": 211.5,
+      "decode_tps": 8.5,
+      "finish_reason": "stop",
+      "error": null,
+      "gpu_w_avg": 9.0,
+      "ane_w_avg": 0.0,
+      "chip_w_avg": 20.5,
+      "gpu_w_max": 22.5,
+      "ane_w_max": 0.0,
+      "mem_used_gb_max": 24.3,
+      "swap_gb_max": 2.24,
+      "reasoning_chars": 0,
+      "tests": {
+        "passed": 48,
+        "total": 52,
+        "failures": [
+          "text looks like error",
+          "syntax errors",
+          "first error wins",
+          "long chain 5000 (RecursionError)"
+        ]
+      }
+    }
+  },
+  "warmup_s": 0.5,
+  "finished": "2026-11-29 03:42:04",
+  "load_s": 4.2
+}
