@@ -3,3 +3,4 @@ __pycache__/
 *.stdout
 .DS_Store
 reddit_post.md
+reddit/
